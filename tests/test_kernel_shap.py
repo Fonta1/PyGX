@@ -4,9 +4,8 @@ from math import factorial
 import torch
 from torch_geometric.data import Data
 
-from explain.kernelShap import KernelShap
+from explain.kernelShap import KernelShap, kernel_shap_fit, sample_coalitions
 from explain.masking import build_masked_batch
-from explain.kernelShap import kernel_shap_fit, sample_coalitions
 
 
 def exact_shapley(model, x, edge_index, target_class):
@@ -25,7 +24,7 @@ def exact_shapley(model, x, edge_index, target_class):
             continue
         weight = factorial(size) * factorial(n - size - 1) / factorial(n)
         for i in range(n):
-            if subset[i] == 0:                      # S doesn't contain i: add i
+            if subset[i] == 0:  # S doesn't contain i: add i
                 with_i = subset[:i] + (1,) + subset[i + 1 :]
                 phi[i] += weight * (v[with_i] - v[subset])
     return phi
@@ -35,12 +34,14 @@ def test_kernel_shap_matches_exact_shapley_values(small_model, small_graph):
     x, edge_index = small_graph
     exact = exact_shapley(small_model, x, edge_index, target_class=1)
 
-    explainer = KernelShap(small_model, torch.device("cpu"), num_samples=20_000, max_batch_size=4096)
-    explanation = explainer.compute_explanation(Data(x=x, edge_index=edge_index), target_class=1, num_classes=2)
-    
+    explainer = KernelShap(
+        small_model, torch.device("cpu"), num_samples=20_000, max_batch_size=4096
+    )
+    graph = Data(x=x, edge_index=edge_index)
+    explanation = explainer.compute_explanation(graph, target_class=1, num_classes=2)
+
     # Observed max error ~0.004 with 20,000 samples on phi values of size 0.05-0.37.
     torch.testing.assert_close(explanation.node_relevance.double(), exact, atol=0.01, rtol=0)
-
 
 
 def test_kernel_shap_fit_recovers_exact_shapley_values_on_toy_game():
