@@ -8,6 +8,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- KernelSHAP explainer (`KernelShap`): node-level Shapley values via the constrained
+  KernelSHAP regression, with subsets sampled from the Shapley kernel; absent nodes have
+  their features set to zero. Validated against exact Shapley values on a small graph.
+- `explain.masking.build_masked_batch`: batches masked copies of a graph for
+  perturbation-based explainers.
+
+### Changed
+- `LocalExplainer` moved to `explain.base` (still importable from `explain.localExplainers`).
+
 
 ## [2.0.0] - 2026-11-20
 
