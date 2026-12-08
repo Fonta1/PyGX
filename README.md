@@ -156,6 +156,7 @@ This code forms the technical basis for the following research papers:
 > [DOI: 10.1007/978-3-031-94139-9_14](https://doi.org/10.1007/978-3-031-94139-9_14)
 
 > M. Fontanesi. **Explainability in Deep Graph Networks: Inductive Bias Analysis and New Benchmarks**, Ph.D. Thesis, University of Pisa, 2026.
+
 ### Citation
 
 If you find this code useful in your research, please cite the following article:
@@ -170,6 +171,14 @@ If you find this code useful in your research, please cite the following article
   pages={257},
   year={2025},
   publisher={Springer},
-  doi={https://doi.org/10.1007/s10994-025-06884-0}
+  doi={10.1007/s10994-025-06884-0}
 }
 ```
+
+## 👤 Author
+
+PyGX is designed, developed and maintained solely by **Michele Fontanesi**. Development began during his PhD at the University of Pisa (released as v1.0.0) and continues after it.
+
+## ⚖️ License
+
+PyGX is released under the [MIT License](LICENSE).
