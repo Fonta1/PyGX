@@ -95,7 +95,7 @@ class ParallelGenerator():
         for idx, model in enumerate(self.model_list):
             model = model[f'model{idx}']
             model_path = model['path'] 
-            check  = torch.load(model_path)
+            check  = torch.load(model_path, map_location=self.device)
             config = check['config']
             dataset_name = list(model['dataset'].keys())[0]
             dataset_config = model['dataset'][dataset_name]
@@ -110,7 +110,7 @@ class ParallelGenerator():
             save_path = os.path.join(os.path.dirname(model_path), 'expl.pt')
             results = {}
             if os.path.exists(save_path):
-                results = torch.load(save_path)
+                results = torch.load(save_path, map_location=self.device)
             results.update(explanations)
             with open(os.path.join(os.path.dirname(model_path), 'expl.pt'), 'wb') as file:
                 torch.save(results, file)
