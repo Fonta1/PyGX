@@ -44,7 +44,10 @@ The library integrates several popular explainers to interpret model predictions
 | **Integrated Gradients** | [Sundararajan et al., (2017)](https://arxiv.org/abs/1703.01365) |
 | **Gradient Method** | [Baldassarre et al., (2019)](https://arxiv.org/abs/1905.13686) |
 | **CAM** | [Pope et al., (2019)](https://openaccess.thecvf.com/content_CVPR_2019/papers/Pope_Explainability_Methods_for_Graph_Convolutional_Neural_Networks_CVPR_2019_paper.pdf) |
+| **KernelSHAP** | [Lundberg & Lee, (2017)](https://arxiv.org/abs/1705.07874) |
 | **Random Explainer** | Baseline for benchmarking |
+
+KernelSHAP is implemented natively in PyGX and validated against exact Shapley values on a small graph.
 
 ---
 
@@ -134,6 +137,7 @@ Please refer to the **Jupyter Notebooks** included in the repository, which demo
 * How to load and inspect grid search results.
 * How to use the built-in drawing tools to visualize explanations directly on graphs.
 * How to access additional explanations generated via the `explainModels` command.
+* How KernelSHAP compares with the other explainers on a trained model (`kernel_shap_example.ipynb`).
 
 ## 📚 References & Publications
 
