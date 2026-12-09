@@ -9,14 +9,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
-- KernelSHAP explainer (`KernelShap`): node-level Shapley values via the constrained
-  KernelSHAP regression, with subsets sampled from the Shapley kernel; absent nodes have
-  their features set to zero. Validated against exact Shapley values on a small graph.
+- KernelSHAP explainer (`KernelShap`): node-level Shapley values via the constrained KernelSHAP regression, with subsets sampled from the Shapley kernel; absent nodes have their features set to zero. Validated against exact Shapley values on a small graph.
 - `explain.masking.build_masked_batch`: batches masked copies of a graph for
   perturbation-based explainers.
+- Example notebook `kernel_shap_example.ipynb`: compares KernelSHAP with the other
+  explainers on the `Example_HO_1` model (plausibility and an example graph).
+- A commented-out `KernelShap` entry in the experiment configs.
+- KernelSHAP in the README's list of explainability methods.
 
 ### Changed
 - `LocalExplainer` moved to `explain.base` (still importable from `explain.localExplainers`).
+- The `Example_HO_1` explanations (`expl.pt`) were regenerated with all explainers, including KernelSHAP. They were computed with the pooling fix from v2.0.0.
+- The example notebooks were rerun on the regenerated explanations; their outputs and figures differ from v2.0.0.
+- LICENSE and README clarify the copyright of the code up to v1.0.0 and of later changes.
+
+### Fixed
+- Explaining a GPU-trained model on a CPU-only machine failed: the explanation generator and the example notebooks now load checkpoints with `map_location`.
 
 
 ## [2.0.0] - 2026-11-20

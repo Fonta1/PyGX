@@ -50,6 +50,9 @@ explain_settings:
               mode: 'binary_classification'
               task_level: 'graph'
               return_type: 'raw'
+      KernelShap:
+          num_samples: 2048
+          max_batch_size: 256
   evaluation:
     metrics:
         Plausibility: 
